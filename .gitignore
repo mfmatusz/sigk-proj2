@@ -1,0 +1,45 @@
+# Environments
+.venv/
+venv/
+env/
+.env
+
+# Python / Cache
+__pycache__/
+*.py[cod]
+*.class
+*.so
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+
+# Datasets
+data/HDREye/
+data/train/
+data/valid/
+data/test/
+# If you want to ignore whole data folder but keep the dir:
+# data/*
+# !data/.gitkeep
+
+# Models / Checkpoints
+models/*.pth
+models/*.pt
+*.pth
+
+# Results outputs
+# results/images/*
+results/tables/*
+!results/images/.gitkeep
+!results/tables/.gitkeep
+
+# OS files
+.DS_Store
+Thumbs.db
+data_preprocessed/
+preprocess_dataset.py
+test_exif.py
+
+.github/

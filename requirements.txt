@@ -1,0 +1,9 @@
+torch
+torch-directml
+opencv-python
+scikit-image
+piq
+Pillow
+matplotlib
+lpips
+tqdm
