@@ -4,9 +4,9 @@ from piq import LPIPS
 
 class PerceptualL1Loss(nn.Module):
     """
-    Kombinacja L1 oraz LPIPS (Percepcji).
-    L1 zapewnia dokładność piksel po pikselu.
-    LPIPS zapewnia dopasowanie na poziomie cech percepcyjnych.
+    Combination of L1 and LPIPS (perceptual) losses.
+    L1 enforces pixel-wise accuracy.
+    LPIPS enforces a match at the level of perceptual features.
     """
     def __init__(self, lpips_weight=0.1, l1_weight=1.0, device='cpu'):
         super().__init__()
@@ -18,8 +18,8 @@ class PerceptualL1Loss(nn.Module):
         
     def forward(self, pred, target):
         loss_l1 = self.l1(pred, target)
-        # Oblicz LPIPS oddzielnie dla under i over, albo dla całego batcha. 
-        # Z założenia tensor ma 6 kanałów. LPIPS bierze 3-kanałowe obrazy (RGB).
+        # Compute LPIPS separately for the under- and overexposed images.
+        # The tensor has 6 channels; LPIPS expects 3-channel (RGB) images.
         
         pred_under = pred[:, 0:3, :, :]
         pred_over = pred[:, 3:6, :, :]

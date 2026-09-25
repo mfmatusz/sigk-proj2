@@ -28,20 +28,20 @@ def save_response_content(response, destination):
 file_id = '1bxr7TyHEznXid7gOksk2n2M79wp2iThz'
 destination = 'data/dataset.zip'
 
-print("Pobieranie datasetu z Google Drive... Proszę czekać.")
+print("Downloading the dataset from Google Drive... please wait.")
 if not os.path.exists('data'):
     os.makedirs('data')
 
 if not os.path.exists(destination):
     download_file_from_google_drive(file_id, destination)
-    print("Pobieranie zakończone.")
+    print("Download finished.")
 else:
-    print("Plik już istnieje. Pomijam pobieranie.")
+    print("File already exists. Skipping download.")
 
 print("Wypakowywanie archiwum...")
 try:
     with zipfile.ZipFile(destination, 'r') as zip_ref:
         zip_ref.extractall('data/')
-    print("Wypakowywanie zakończone. Możesz obejrzeć folder data/")
+    print("Extraction finished. See the data/ folder.")
 except Exception as e:
-    print(f"Błąd podczas wypakowywania: {e}")
+    print(f"Error while extracting: {e}")

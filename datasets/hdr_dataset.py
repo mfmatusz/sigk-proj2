@@ -30,8 +30,8 @@ class HDRDataset(Dataset):
 
     def _find_image_sets(self):
         """
-        Skanuje katalog zbioru danych HDR-Eye w poszukiwaniu folderów ze zdjęciami HDR o różnej ekspozycji (Bracketed_images).
-        Odczytuje czasy naświetlania z metadanych EXIF i paruje do triplets (input: 0EV, under: -2.7EV, over: +2.7EV).
+        Scans the HDR-Eye dataset directory for folders of bracketed photos with different exposures (Bracketed_images).
+        Reads exposure times from EXIF metadata and builds triplets (input: 0 EV, under: -2.7 EV, over: +2.7 EV).
         """
         import math
         sets = []
@@ -46,7 +46,7 @@ class HDRDataset(Dataset):
             if len(files) < 3:
                 continue
             
-            # Pobieranie czasów naświetlania
+            # Read exposure times
             exif_data_list = []
             for f in files:
                 try:
@@ -63,14 +63,14 @@ class HDRDataset(Dataset):
             if len(exif_data_list) < 3:
                 continue
                 
-            # Sortuj po czasie naświetlania (od najkrótszego -> najciemniejsze, do najdłuższego -> najjaśniejsze)
+            # Sort by exposure time (shortest -> darkest, longest -> brightest)
             exif_data_list.sort(key=lambda x: x[1])
             
-            # Załóżmy środkowe zdjęcie jako referencyjne LDR (0 EV)
+            # Use the middle frame as the reference LDR (0 EV)
             mid_idx = len(exif_data_list) // 2
             base_file, base_exp = exif_data_list[mid_idx]
             
-            # Znajdźmy takie, dla których EV = ok. -2.7 oraz +2.7
+            # Find the frames closest to -2.7 EV and +2.7 EV
             # difference EV = log2(target_exp / base_exp)
             # tzn. underexposed = ok. -2.7 -> target_exp = base_exp * 2^(-2.7)
             # overexposed = ok. +2.7 -> target_exp = base_exp * 2^(+2.7)
@@ -203,7 +203,7 @@ class HDRDataset(Dataset):
     def _get_exif(self, image_path: str) -> dict:
         """
         Odczytuje metadane obrazu.
-        Interesujące pola: 'ExposureTime', 'FNumber'
+        Relevant fields: 'ExposureTime', 'FNumber'
         """
         try:
             image = Image.open(image_path)

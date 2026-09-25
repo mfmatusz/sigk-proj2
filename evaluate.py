@@ -28,7 +28,7 @@ def _filter_pixels(luminance, epsilon):
     return luminance[luminance > epsilon]
 
 def measure_ev_range(hdr_image, epsilon=1e-6) -> float:
-    """Mierzy zakres dynamiczny pliku HDR."""
+    """Measures the dynamic range of an HDR image in EV."""
     valid_pixels = _filter_pixels(
         luminance=_calculate_luminance(hdr_image),
         epsilon=epsilon
@@ -52,7 +52,7 @@ def construct_hdr_debevec(images, times):
     return hdr
 
 def tone_map_reinhard(hdr_image):
-    """Tonemapping operatorem Reinharda."""
+    """Tone mapping with the Reinhard operator."""
     tonemap_operator = cv2.createTonemapReinhard(
         gamma=2.2,
         intensity=0.0,
